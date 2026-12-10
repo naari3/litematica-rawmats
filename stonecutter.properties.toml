@@ -50,3 +50,5 @@ mod.litematica_compat = ">=0.30.0"
 deps.malilib = "0.31.0"
 # 0.30.0 は Modrinth maven で jar が 404 になる (版番号の重複と思われる) ため、版 ID で指定する
 deps.litematica = "HY9kZb7x"
+# malilib 0.31.0 が同梱する fabric-api モジュールは fabricloader 0.19.3 では読めない
+deps.fabric_loader = "0.20.1"

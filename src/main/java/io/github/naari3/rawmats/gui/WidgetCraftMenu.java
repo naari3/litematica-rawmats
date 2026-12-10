@@ -42,7 +42,10 @@ public class WidgetCraftMenu extends WidgetContainer
 
         this.entries = entries;
         this.onDone = onDone;
-        this.setZLevel(50);
+        //? if >=26.4 {
+        //?} else {
+        /*this.setZLevel(50);
+        *///?}
     }
 
     private int indexAt(int mouseX, int mouseY)
@@ -81,8 +84,15 @@ public class WidgetCraftMenu extends WidgetContainer
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+    //? if >=26.4 {
+    public void render(GuiContext ctx, boolean selected)
     {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+    //?} else {
+    /*public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+    {
+    *///?}
         RenderUtils.drawOutlinedBox(ctx, this.x, this.y, this.width, this.height, 0xF0101010, GuiBase.COLOR_HORIZONTAL_BAR);
 
         int hov = this.indexAt(mouseX, mouseY);

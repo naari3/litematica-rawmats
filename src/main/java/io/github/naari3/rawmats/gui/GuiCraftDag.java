@@ -14,7 +14,11 @@ import net.minecraft.client.input.KeyEvent;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.Holder;
-import net.minecraft.client.renderer.RenderPipelines;
+//? if >=26.4 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -127,7 +131,11 @@ public class GuiCraftDag extends GuiBase
     /** 上部ボタン列。左に展開/畳み、右上に除外系 (除外の有無で増減するので状態変化時に作り直す)。 */
     private void rebuildButtons()
     {
-        this.clearButtons();
+        //? if >=26.4 {
+        this.clearWidgets();
+        //?} else {
+        /*this.clearButtons();
+        *///?}
 
         int x = 12;
         ButtonGeneric collapseAll = new ButtonGeneric(x, 24, -1, 20, StringUtils.translate("rawmats.gui.button.collapse_all"));
@@ -373,8 +381,15 @@ public class GuiCraftDag extends GuiBase
     }
 
     @Override
-    protected void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks)
+    //? if >=26.4 {
+    protected void drawContents(GuiContext ctx)
     {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+    //?} else {
+    /*protected void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks)
+    {
+    *///?}
         if (this.nodes.isEmpty())
         {
             String s = StringUtils.translate("rawmats.gui.label.dag.empty");
@@ -440,7 +455,11 @@ public class GuiCraftDag extends GuiBase
 
         if (this.popup != null)
         {
-            this.popup.render(ctx, mouseX, mouseY, false);
+            //? if >=26.4 {
+            this.popup.render(ctx, false);
+            //?} else {
+            /*this.popup.render(ctx, mouseX, mouseY, false);
+            *///?}
             return;
         }
 
@@ -606,7 +625,11 @@ public class GuiCraftDag extends GuiBase
         if (n.covered)
         {
             int cx = n.x + 21 + StringUtils.getStringWidth(n.countText) + 3;
-            ctx.blitSprite(RenderPipelines.GUI_TEXTURED, CHECKMARK_SPRITE, cx, n.y - 4, 9, 8, COLOR_COVERED);
+            //? if >=26.4 {
+            ctx.blitSprite(GuiPipeline.TEXTURED, CHECKMARK_SPRITE, cx, n.y - 4, 9, 8, COLOR_COVERED);
+            //?} else {
+            /*ctx.blitSprite(RenderPipelines.GUI_TEXTURED, CHECKMARK_SPRITE, cx, n.y - 4, 9, 8, COLOR_COVERED);
+            *///?}
         }
 
         // 展開可能 (レシピはあるが未展開) は、隠れている材料側 (左) に "+" を出す。
