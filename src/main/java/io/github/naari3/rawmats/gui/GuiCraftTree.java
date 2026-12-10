@@ -400,13 +400,28 @@ public class GuiCraftTree extends GuiListBase<MatRow, WidgetCraftTreeEntry, Widg
     }
 
     @Override
-    public void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks)
+    //? if >=26.4 {
+    public void drawContents(GuiContext ctx)
     {
-        super.drawContents(ctx, mouseX, mouseY, partialTicks);
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+    //?} else {
+    /*public void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks)
+    {
+    *///?}
+        //? if >=26.4 {
+        super.drawContents(ctx);
+        //?} else {
+        /*super.drawContents(ctx, mouseX, mouseY, partialTicks);
+        *///?}
 
         if (this.popup != null)
         {
-            this.popup.render(ctx, mouseX, mouseY, false);
+            //? if >=26.4 {
+            this.popup.render(ctx, false);
+            //?} else {
+            /*this.popup.render(ctx, mouseX, mouseY, false);
+            *///?}
         }
     }
 

@@ -12,6 +12,7 @@ Fabric, with [malilib](https://github.com/sakura-ryoko/malilib) and [Litematica]
 
 | Minecraft | malilib | Litematica |
 | --- | --- | --- |
+| 26.4 | 0.31.0+ | 0.30.0+ |
 | 26.3 | 0.30.2+ | 0.29.1+ |
 | 26.2 | 0.29.2+ | 0.28.3+ |
 | 26.1 – 26.1.2 | 0.28.9+ | 0.27.9+ |

@@ -4,7 +4,7 @@ mod.version = "0.5.0"
 mod.file_name = "rawmats-fabric"
 
 deps.fabric_loader = "0.19.3"
-loomx.loom_version = "1.17-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 # deps.* (コンパイル用) は宣言 floor (*_compat の下限) と同じ版にする。floor の版で実際にビルド・起動を
 # 確かめるため。依存は Modrinth maven から取る (masa maven は古い版を消すので使わない。build.gradle.kts 参照)。
@@ -42,3 +42,13 @@ mod.malilib_compat = ">=0.30.2 <0.31"
 mod.litematica_compat = ">=0.29.1"
 deps.malilib = "0.30.2"
 deps.litematica = "0.29.1"
+
+["26.4.x"]
+mod.mc_compat = "~26.4"
+mod.malilib_compat = ">=0.31.0 <0.32"
+mod.litematica_compat = ">=0.30.0"
+deps.malilib = "0.31.0"
+# 0.30.0 は Modrinth maven で jar が 404 になる (版番号の重複と思われる) ため、版 ID で指定する
+deps.litematica = "HY9kZb7x"
+# malilib 0.31.0 が同梱する fabric-api モジュールは fabricloader 0.19.3 では読めない
+deps.fabric_loader = "0.20.1"

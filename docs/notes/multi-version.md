@@ -195,3 +195,26 @@ masa maven の最新版へ一括で上げるスクリプトを置く方法 (twea
 - 直書きを `InputConstants.MOUSE_BUTTON_LEFT/RIGHT/MIDDLE` に置き換えた (GuiCraftDag / WidgetCraftTreeEntry)。
   定数はコンパイル時に埋め込まれるので、版ごとのビルドで正しい値になる。
 - この不具合は 0.4.2 (未リリース) の 26.3 版にも入っている。
+
+## 2026-12-10 26.4 対応
+
+観察:
+- Loom 1.17 は 26.4 のライブラリ設定で `NumberFormatException: For input string: "3-mojang"` を出して止まる
+  (`LibraryContext.supportsJava19OrLater`)。Loom 1.19 で解消。Loom 1.19 は Gradle 9.8 以上が必要なので
+  wrapper を 9.9.4 に上げた。Loom は全系列で共通なので、全系列が 1.19 になる。
+- `maven.modrinth:litematica:0.30.0` は POM は返るが jar が 404。Modrinth の版 ID (`HY9kZb7x`) で指定した。
+- malilib 0.31.0 が同梱する fabric-api モジュール (networking v1 6.4.9 / resource-loader v1 3.1.8) は
+  fabricloader 0.19.3 では読めず、テストの起動で mod 解決に失敗する。26.4.x だけ 0.20.1 にした。
+- malilib 0.31 の API 変更:
+  - 描画メソッド (`drawContents` / `render` / `postRenderHovered` / `drawSubWidgets`) から mouseX/mouseY/partialTicks が消え、
+    マウス座標は `GuiContext.mouseX()/mouseY()` から取る。
+  - ボタンがウィジェットに統合された (`clearButtons` は無く `clearWidgets`)。
+  - `setZLevel` が無くなった。
+- 26.4 で `RenderPipelines.GUI_TEXTURED` が `GuiPipeline.TEXTURED` に置き換わった。
+
+検証:
+- `gradlew build`: 5 系列とも jar 生成、テスト通過。
+- runClient と実機での確認はしていない。
+
+残る懸念 (仮説):
+- `setZLevel(50)` を外したので、ポップアップメニューがリストの下に描かれる可能性がある。

@@ -29,7 +29,10 @@ public class WidgetListCraftTree extends WidgetListBase<MatRow, WidgetCraftTreeE
         this.browserEntryHeight = 22;
         this.shouldSortList = false;
         this.widgetSearchBar = new WidgetSearchBar(x + 2, y + 8, width - 16, 14, 0, Icons.FILE_ICON_SEARCH, LeftRight.RIGHT);
-        this.widgetSearchBar.setZLevel(1);
+        //? if >=26.4 {
+        //?} else {
+        /*this.widgetSearchBar.setZLevel(1);
+        *///?}
     }
 
     public GuiCraftTree getGui()
