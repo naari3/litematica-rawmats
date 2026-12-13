@@ -224,8 +224,15 @@ public class WidgetCraftTreeEntry extends WidgetListEntrySortable<MatRow>
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+    //? if >=26.4 {
+    public void render(GuiContext ctx, boolean selected)
     {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+    //?} else {
+    /*public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+    {
+    *///?}
         // 背景 (ホバー / 偶奇)
         if (this.row != null && this.isMouseOver(mouseX, mouseY) && !this.listWidget.getGui().hasPopup())
         {
@@ -301,12 +308,23 @@ public class WidgetCraftTreeEntry extends WidgetListEntrySortable<MatRow>
         this.drawString(ctx, x4, y, color, preAvail + this.row.have);
 
         // 行内ボタン (ignore) を描画。
-        this.drawSubWidgets(ctx, mouseX, mouseY);
+        //? if >=26.4 {
+        this.drawSubWidgets(ctx);
+        //?} else {
+        /*this.drawSubWidgets(ctx, mouseX, mouseY);
+        *///?}
     }
 
     @Override
-    public void postRenderHovered(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+    //? if >=26.4 {
+    public void postRenderHovered(GuiContext ctx, boolean selected)
     {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+    //?} else {
+    /*public void postRenderHovered(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+    {
+    *///?}
         if (this.row == null || this.listWidget.getGui().hasPopup())
         {
             return;
